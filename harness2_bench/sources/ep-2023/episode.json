@@ -1,0 +1,20 @@
+{
+  "episode": "ep-2023",
+  "end_date": "2023-12-29",
+  "universe": [
+    "SPY",
+    "QQQ"
+  ],
+  "incumbent": {
+    "strategy": "sma_trend",
+    "params": {
+      "fast": 50,
+      "slow": 200
+    }
+  },
+  "gates": {
+    "min_trades": 30,
+    "min_positive_folds": 3,
+    "min_deflated_sharpe_prob": 0.9
+  }
+}

@@ -138,12 +138,22 @@ OPENROUTER_API_KEY=<existing key>   # read by OpenCode's openrouter provider
    adapter coding falls back to direct edits per AGENTS.md — it is not a
    gate.) Remaining config: point OpenCode's openrouter provider at the
    solver string above for model-backed runs.
-3. Write the `papertrade` adapter: task definitions (episode windows),
-   environment wiring to the existing core, code judge, report.
-4. Seed the harness tree (table above); first k=1 sequential run on one
-   historical episode; verify judge artifacts under `runs/`.
-5. Cadence: a thin supervisor cron (launch + digest only) runs one
-   sequential step per weekday; live paper state advances daily.
+3. ✅ DONE 2026-11-29: `papertrade` adapter built (adapter/papertrade.py):
+   episode tasks ep-2021..ep-2024, workspace launcher on the pinned
+   OpenCode substrate, code judge (adapter/evaluate_candidate.py — the
+   repo gates + a future-mutation causality check for agent-written
+   strategies). Substrate deps installed (pinned OpenCode checkout + bun,
+   4,755 packages). Smoke rollout on the base harness: the free model
+   designed a new family (relative_momentum, lookback 20), tested it with
+   the tool, delivered candidate + strategy.py; judge graded it 2/4 gates
+   (killed: 2/4 folds beating baseline, deflated Sharpe 0.34 < 0.90;
+   causality check passed).
+4. First full k=1 sequential run (ep-2024) launched 2026-11-29 via
+   adapter/run_papertrade.py (loop -> judge -> trial recording/adoption
+   -> paper advance). Results land in harness2_bench/runs + the digest.
+5. ✅ Cadence set 2026-11-29: cron `trading-harness2-harness-loop`,
+   Mon–Fri ~13:30 America/Los_Angeles, rotates episodes, pushes state,
+   digests here.
 
 ## Open risks
 
