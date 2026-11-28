@@ -1,0 +1,7 @@
+{
+  "strategy": "agent_candidate",
+  "params": {
+    "lookback": 21
+  },
+  "episode_end": "2024-12-31"
+}

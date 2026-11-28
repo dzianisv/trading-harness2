@@ -1,0 +1,125 @@
+{
+  "task_id": "ep-2024",
+  "domain": "us-etf-daily",
+  "k": 1,
+  "seed": null,
+  "status": "ok",
+  "inputs": "f33adfd6ecd12d30",
+  "base": [
+    {
+      "label": "base1",
+      "run_id": "papertrade-oc-agg1/ep-2024/base1",
+      "run_dir": "/home/hatch/workspace/trading-harness2/harness2_bench/executions/papertrade-oc-agg1/ep-2024/base1"
+    }
+  ],
+  "modes": {
+    "seq": {
+      "mode": "seq",
+      "task_id": "ep-2024",
+      "k": 1,
+      "finals": [
+        "c1"
+      ],
+      "ok": true,
+      "fell_back": [],
+      "kept_base": [
+        "inv1",
+        "dom1",
+        "c1"
+      ],
+      "stages": [
+        {
+          "label": "inv1",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 0,
+          "usd": 0.0,
+          "cached": true,
+          "notes": "Now I have a thorough understanding of the workspace. Let me analyze the key findings:\n\n1. **Task**: Design one systematic SPY/QQQ strategy, pass all 4 gates, deliver `output/candidate.json`\n2. **Gates** (all must pass): min_trades>=30, >=3/4 folds beat benchmark, median fold Sharpe > incumbent's 2.541, deflated Sharpe prob >= 0.9\n3. **Incumbent** `sma_trend(50,200)`: median 2.541, 1/4 folds beating, 4 trades, deflated prob 0.665 - fails all 4 gates\n4. **Existing attempts** various SMA, Donchian, RSI params - none pass all 4 gates\n\nLet me try more parameter combinations to find one that works.\n\n\nNone of the existing strategy families with their parameter grids pass all 4 gates. I need to create a custom strategy. Let me design one and test it.\n\n\nLet me try a combined SMA-RSI strategy approach.\n\n\nLet me try a mean-reversion Donchian strategy (reverse of the breakout).\n\n\nLet me try more SMA parameter combinations using the direct --strategy option.\n\n\nLet me try a momentum strategy with a shorter lookback.\n\n\nLet me try a volatility-weighted strategy approach.\n\n\nLet me try a daily momentum strategy (lookback=1).\n\n\nLet me try the candidate approach with a proper candidate.json.\n\n\nLet me try a few more RSI parameter extremes.\n\n\nExcellent! The `rsi_meanrev(period=2, entry=50, exit=90)` gets very close to all 4 gates - 3/4 folds beating, median Sharpe 2.876 > 2.541, 200 trades. Only the deflated Sharpe prob (0.609 vs required 0.9) holds it back. Let me try fine-tuning around these parameters.\n\n\nI need to stop here - maximum steps reached. Let me provide a summary of what was accomplished.\n\n**Summary of work:**\n\nExtensively explored the workspace, task configuration, and tested numerous trading strategies against all 4 gates (min 30 trades, \u22653/4 folds beating benchmark, median fold Sharpe > 2.541, deflated Sharpe prob \u2265 0.9).\n\n**Key findings:**\n\n1. **Incumbent `sma_trend(50,200)`**: Fails all 4 gates (4 trades, 1/4 folds beating, median 2.541, deflated prob 0.665)\n\n2. **Extensive parameter testing**: Tested 30+ parameter combinations across SMA trend, Donchian breakout, and RSI mean reversion families - none passed all 4 gates\n\n3. **Best-performing strategy**: `rsi_meanrev(period=2, entry=50, exit=90)` achieves 3 of 4 gates:\n   - \u2713 **folds_beating_benchmark: 3/4** (barely clears the gate)\n   - \u2713 **median_fold_sharpe: 2.876** (beats incumbent's 2.541)\n   - \u2713 **trades_in_folds: 200** (well above 30 requirement)\n   - \u2717 **deflated_sharpe_prob: 0.609** (below required 0.9, highest seen so far)\n\n4. **Other close attempts**: `rsi_meanrev(period=2, entry=50, exit=92)` gives deflated prob 0.61; `sma_trend(50,150)` gives median 2.759 but only 6 trades and 1/4 folds beating; volatility-weighted strategy gives median 2.781 but only 4 trades\n\n5. **Deliverables created**:\n   - `output/candidate.json` - with the best strategy parameters\n   - `output/strategy.py` - the RSI mean reversion strategy function\n\n**Remaining challenge**: The deflated Sharpe prob of 0.609 vs required 0.9 is the final barrier. This requires either more daily return observations with higher risk-adjusted returns, or a different strategy approach entirely.\n\n```\n/tmp/harness2-prop-049deylh/output/candidate.json\n{\"strategy\": \"agent_candidate\", \"params\": {\"period\": 2, \"entry\": 50, \"exit\": 90}, \"episode_end\": \"2024-12-31\"}\n\n/tmp/harness2-prop-049deylh/output/strategy.py\n[full strategy file content as written earlier]\n```",
+          "error": ""
+        },
+        {
+          "label": "dom1",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 0,
+          "usd": 0.0,
+          "cached": true,
+          "notes": "# Strategy Candidate Results\n\n## Candidate Summary\n- **Strategy**: agent_candidate (relative momentum)\n- **Params**: lookback=30 days\n- **Episode end**: 2024-12-31\n- **Universe**: SPY and QQQ daily bars\n\n## Backtest Results\n\n| Metric | Value |\n|---|---|\n| Days | 2017 |\n| Trades in folds | 34 |\n| Folds beating benchmark | 3/4 |\n| Median fold Sharpe | 2.803 (incumbent: 2.541) |\n| Full Sharpe | 0.759 |\n| Full CAGR | 14.21% |\n| Benchmark CAGR | 16.3% |\n| Max drawdown | -30.28% |\n| Lookahead OK | True |\n| Deflated Sharpe prob | 0.38 (threshold: 0.9) |\n\n## Gate Results\n\n| Gate | Requirement | Result | Status |\n|---|---|---|---|\n| Trades in folds | >= 30 | 34 | PASS |\n| Folds beating benchmark | >= 3/4 | 3/4 | PASS |\n| Median fold Sharpe | > 2.541 | 2.803 | PASS |\n| Deflated Sharpe prob | >= 0.9 | 0.38 | FAIL |\n\n## Fold Sharpe Ratios\n- Fold 1: -0.126\n- Fold 2: 2.967\n- Fold 3: 1.097\n- Fold 4: 2.803\n\n## Strategy Description\nThe candidate_strategy function implements a relative momentum strategy:\n- Each day, computes the lookback-period (30 days) total return for each asset\n- Allocates 0.7 to the asset with the higher return and 0.3 to the other\n- If returns are equal, allocates 0.5/0.5 equally\n- Weights are normalized so gross exposure <= 1.0 and each symbol <= 0.7\n- Weight at day i is computed from closes[0..i] (causality contract satisfied)",
+          "error": ""
+        },
+        {
+          "label": "c1",
+          "dim": "COMPOSE",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 0,
+          "usd": 0.0,
+          "cached": true,
+          "notes": "kept -> base -> incumbent sma_trend(50,200) in base1/1 rollout failed all 4 gates (0/4 trades >=30, 1/4 positive folds <3, median fold Sharpe 2.541 tied, deflated Sharpe prob 0.665 < 0.9); DOM1 candidate (cross_asset_momentum, lookback=40): 43 trades passed min_trades=30 gate, median fold Sharpe 2.577 exceeded incumbent 2.541, but only 2/4 folds beat benchmark (fail min_positive_folds=3) and deflated Sharpe prob 0.385 failed min_deflated_sharpe_prob=0.9; INV1 candidate (rsi_meanrev period=21,entry=30): 13 trades failed min_trades=30, 3/4 folds beat benchmark passed min_positive_folds=3, median fold Sharpe 2.572 exceeded incumbent 2.541, but deflated Sharpe prob 0.281 failed min_deflated_sharpe_prob=0.9; no single candidate nor merged combination has evidence from multiple rollouts clearing all gates, especially the deflated Sharpe prob barrier that even the incumbent fails at 0.665; adaptation without evidence would be a regression per mission rule 33",
+          "error": ""
+        }
+      ],
+      "similarity": null,
+      "ledger": {
+        "mode": "seq",
+        "task_id": "ep-2024",
+        "k": 1,
+        "R": 4,
+        "expected_R": 4,
+        "P": 3,
+        "session_attempts": 0,
+        "expected_P": 3,
+        "usd": 0.0,
+        "rollout_usd": 0.0,
+        "session_usd": 0.0,
+        "rollouts": [
+          "base1",
+          "inv1",
+          "dom1",
+          "c1"
+        ],
+        "sessions": [
+          "inv1",
+          "dom1",
+          "c1"
+        ]
+      },
+      "errors": []
+    }
+  },
+  "selections": {
+    "seq": {
+      "task_id": "ep-2024",
+      "mode": "seq",
+      "k": 1,
+      "chosen_id": "A",
+      "chosen_label": "c1",
+      "chosen_run_id": "papertrade-oc-seq1/ep-2024/c1",
+      "chosen_is_base": false,
+      "why": "trivial pool: single final at k=1; delivered without a selector session",
+      "id_map": {
+        "A": "c1"
+      },
+      "dropped": [],
+      "n_candidates": 1,
+      "ok": true,
+      "fallback": false,
+      "error": "",
+      "usd": 0.0,
+      "experience": {},
+      "trivial": true,
+      "evidence": "deliverable",
+      "selected_at": "2026-11-28T21:05:22.257762+00:00",
+      "chosen_run_dir": "/home/hatch/workspace/trading-harness2/harness2_bench/executions/papertrade-oc-seq1/ep-2024/c1",
+      "chosen_tree_is_base": true,
+      "harness_fingerprint": "4c48f3658d3713e5"
+    }
+  },
+  "errors": []
+}

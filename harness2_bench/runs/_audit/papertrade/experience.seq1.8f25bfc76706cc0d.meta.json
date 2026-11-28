@@ -1,0 +1,11 @@
+{
+  "label": "experience.seq1",
+  "ok": true,
+  "channel": "opencode",
+  "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+  "effort": "",
+  "attempts": 1,
+  "wall_s": 152.6,
+  "cost_usd": 0.0,
+  "error": ""
+}

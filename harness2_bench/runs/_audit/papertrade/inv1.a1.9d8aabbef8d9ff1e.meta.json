@@ -1,0 +1,11 @@
+{
+  "label": "inv1.a1",
+  "ok": true,
+  "channel": "opencode",
+  "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+  "effort": "",
+  "attempts": 1,
+  "wall_s": 379.4,
+  "cost_usd": 0.0,
+  "error": ""
+}

@@ -1,0 +1,49 @@
+[
+  {
+    "task_id": "ep-2024",
+    "mode": "seq",
+    "k": 1,
+    "label": "c1",
+    "run_id": "papertrade-oc-seq1/ep-2024/c1",
+    "chosen_is_base": false,
+    "selected_at": "2026-11-28T21:05:22.257762+00:00",
+    "n_passed": 3,
+    "n_criteria": 4,
+    "all_pass": false,
+    "raw": {
+      "strategy": "rsi_meanrev",
+      "params": {
+        "period": 2,
+        "entry": 3,
+        "exit": 60
+      },
+      "episode_end": "2024-12-31",
+      "n_days": 2017,
+      "lookahead_ok": null,
+      "kill_reasons": [
+        "deflated Sharpe prob 0.49 < 0.9"
+      ],
+      "n_passed": 3,
+      "n_criteria": 4,
+      "median_fold_sharpe": 2.987,
+      "incumbent_median_fold_sharpe": 2.541,
+      "fold_sharpes": [
+        0.561,
+        2.987,
+        0.442,
+        3.272
+      ],
+      "folds_beating_benchmark": 3,
+      "n_folds": 4,
+      "trades_in_folds": 166,
+      "deflated_sharpe_prob": 0.487,
+      "full_sharpe": 0.264,
+      "full_cagr_pct": 2.72,
+      "benchmark_cagr_pct": 16.3,
+      "max_drawdown_pct": -32.55
+    },
+    "error": "",
+    "frac": 0.75,
+    "graded": true
+  }
+]

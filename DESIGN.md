@@ -148,9 +148,16 @@ OPENROUTER_API_KEY=<existing key>   # read by OpenCode's openrouter provider
    the tool, delivered candidate + strategy.py; judge graded it 2/4 gates
    (killed: 2/4 folds beating baseline, deflated Sharpe 0.34 < 0.90;
    causality check passed).
-4. First full k=1 sequential run (ep-2024) launched 2026-11-29 via
-   adapter/run_papertrade.py (loop -> judge -> trial recording/adoption
-   -> paper advance). Results land in harness2_bench/runs + the digest.
+4. ✅ DONE 2026-11-29: first full k=1 sequential run (ep-2024) completed
+   via adapter/run_papertrade.py (loop -> judge -> trial recording ->
+   paper advance). The loop's composed candidate c1 —
+   rsi_meanrev(period=2, entry=3, exit=60) — was selected over the base
+   and judged 3/4 gates: median fold Sharpe 2.987 vs incumbent 2.541,
+   166 trades, 3/4 folds beating the baseline; killed only on the
+   deflated-Sharpe gate (0.49 < 0.90, the multiple-testing bar at 45
+   trials). Closest result in the experiment's history (prior kills
+   failed 2–4 gates). Trial #45 recorded (channel harness2); paper
+   advanced to bar 2026-11-27, still halted at $91.95.
 5. ✅ Cadence set 2026-11-29: cron `trading-harness2-harness-loop`,
    Mon–Fri ~13:30 America/Los_Angeles, rotates episodes, pushes state,
    digests here.

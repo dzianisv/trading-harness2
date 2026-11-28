@@ -1,0 +1,1 @@
+Episode ep-2024: daily closes for SPY and QQQ, everything you can inspect ends at 2024-12-31; nothing after that date exists for you. Design ONE systematic strategy for this book, prove it with scripts/backtest.py, and deliver output/candidate.json.
