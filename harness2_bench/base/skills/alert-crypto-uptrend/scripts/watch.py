@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Strong-hands watch — Coinbase premium + big buying volume (BTC).
+"""Alert crypto uptrend — Coinbase premium + big buying volume (BTC).
 
 Two signals, both from public APIs, no keys:
 
@@ -30,7 +30,7 @@ Usage:
     python3 watch.py [--state PATH] [--test-notify]
 
 Prints status lines, and ALERT lines when a signal fires.
-State defaults to ~/.cache/strong-hands-watch/state.json.
+State defaults to ~/.cache/alert-crypto-uptrend/state.json.
 --test-notify sends a test message through the configured notifier.
 
 Exit 0 on a good premium read (even when the premium is negative),
@@ -53,13 +53,13 @@ BINANCE_KLINES = (
     "https://data-api.binance.vision/api/v3/klines"
     "?symbol=BTCUSDT&interval=1h&limit=26"
 )
-DEFAULT_STATE = os.path.expanduser("~/.cache/strong-hands-watch/state.json")
+DEFAULT_STATE = os.path.expanduser("~/.cache/alert-crypto-uptrend/state.json")
 ALERT_STREAK = 3
 VOLUME_MULTIPLE = 2.0
 
 
 def fetch_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "strong-hands-watch/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "alert-crypto-uptrend/1.0"})
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.load(r)
 
