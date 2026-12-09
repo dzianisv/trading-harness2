@@ -1,0 +1,77 @@
+  [us-etf-daily] 1/1 base-failed  ep-2021  :: no base rollout produced anything
+{
+  "loop": {
+    "domain": "us-etf-daily",
+    "n_tasks": 1,
+    "seed": null,
+    "done": 0,
+    "failed": 1,
+    "tasks": [
+      {
+        "task": "ep-2021",
+        "status": "base-failed",
+        "error": "no base rollout produced anything",
+        "library_entries_before": {
+          "seq": 0
+        }
+      }
+    ]
+  },
+  "judged": [
+    {
+      "task": "ep-2024",
+      "label": "c1",
+      "chosen_is_base": false,
+      "n_passed": 3,
+      "n_criteria": 4,
+      "all_pass": false,
+      "error": "",
+      "raw": {
+        "median_fold_sharpe": 2.987,
+        "deflated_sharpe_prob": 0.484,
+        "trades_in_folds": 166,
+        "folds_beating_benchmark": 3,
+        "kill_reasons": [
+          "deflated Sharpe prob 0.48 < 0.9"
+        ]
+      }
+    }
+  ],
+  "adoptions": [
+    {
+      "task": "ep-2024",
+      "verdict": "killed",
+      "strategy": "rsi_meanrev",
+      "params": {
+        "period": 2,
+        "entry": 3,
+        "exit": 60
+      },
+      "kill_reasons": [
+        "deflated Sharpe prob 0.48 < 0.9"
+      ],
+      "adopted": null
+    }
+  ],
+  "paper": {
+    "status": "ok",
+    "bar_date": "2026-12-09",
+    "action": "hold",
+    "equity": 91.95,
+    "return_since_inception_pct": -8.05,
+    "positions": {},
+    "cash": 91.95,
+    "fills": [],
+    "halted": true,
+    "halt_reason": "daily loss halt: -5.43% in one day",
+    "incumbent": {
+      "params": {
+        "fast": 50,
+        "slow": 200
+      },
+      "strategy": "sma_trend"
+    }
+  },
+  "solver_model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+  "improver_model": "openrouter/nvidia/nemotron-3.5-lightning:free"
+}

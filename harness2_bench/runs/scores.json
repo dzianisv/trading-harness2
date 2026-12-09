@@ -21,7 +21,7 @@
       "n_days": 2017,
       "lookahead_ok": null,
       "kill_reasons": [
-        "deflated Sharpe prob 0.49 < 0.9"
+        "deflated Sharpe prob 0.48 < 0.9"
       ],
       "n_passed": 3,
       "n_criteria": 4,
@@ -36,7 +36,7 @@
       "folds_beating_benchmark": 3,
       "n_folds": 4,
       "trades_in_folds": 166,
-      "deflated_sharpe_prob": 0.487,
+      "deflated_sharpe_prob": 0.484,
       "full_sharpe": 0.264,
       "full_cagr_pct": 2.72,
       "benchmark_cagr_pct": 16.3,

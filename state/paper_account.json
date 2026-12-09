@@ -36,13 +36,17 @@
     {
       "date": "2026-11-27",
       "equity": 91.95
+    },
+    {
+      "date": "2026-12-09",
+      "equity": 91.95
     }
   ],
   "halt_reason": "daily loss halt: -5.43% in one day",
   "halted": true,
   "inception": "2026-10-29",
-  "last_bar_date": "2026-11-27",
-  "last_run": "2026-11-28T21:05:22.904264+00:00",
+  "last_bar_date": "2026-12-09",
+  "last_run": "2026-12-09T21:59:11.319688+00:00",
   "peak_equity": 100.0,
   "positions": {}
 }
