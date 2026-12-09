@@ -21,6 +21,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from datetime import date
 from pathlib import Path
 
@@ -41,9 +42,17 @@ from papertrade import DOMAIN, EPISODES, PapertradeAdapter  # noqa: E402
 BENCH_ROOT = CORE / "harness2_bench"
 
 
-def find_selections(runs_root: Path) -> list[dict]:
+def find_selections(runs_root: Path, *, since: float | None = None) -> list[dict]:
+    """Selections from summaries written during THIS run only.
+
+    Without the `since` filter a later run re-judges (and re-records) an
+    older run's selection -- that minted duplicate trial #46 on 2026-12-10
+    when ep-2021's base rollout failed and no new selection existed.
+    """
     out = []
     for summary in sorted(runs_root.rglob("summary.json")):
+        if since is not None and summary.stat().st_mtime < since:
+            continue
         try:
             data = json.loads(summary.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001
@@ -66,6 +75,11 @@ def record_and_maybe_adopt(adapter: PapertradeAdapter, scored_rows) -> list[dict
     """
     trials_path = CORE / "state" / "trials.json"
     trials = json.loads(trials_path.read_text(encoding="utf-8")) if trials_path.is_file() else []
+    seen = {
+        (t.get("strategy"), json.dumps(t.get("params", {}), sort_keys=True),
+         t.get("episode"))
+        for t in trials
+    }
     cfg_path = CORE / "config.json"
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
     results = []
@@ -81,6 +95,15 @@ def record_and_maybe_adopt(adapter: PapertradeAdapter, scored_rows) -> list[dict
         if cand_path is None or not cand_path.is_file():
             continue
         cand = json.loads(cand_path.read_text(encoding="utf-8"))
+        key = (cand.get("strategy"), json.dumps(cand.get("params", {}), sort_keys=True),
+               row.task_id)
+        if key in seen:
+            # Already recorded (e.g. this run re-judged an older selection);
+            # a re-judgement must not mint a new trial or inflate the
+            # deflated-Sharpe multiple-testing count.
+            print(f"skip duplicate trial: {key}", flush=True)
+            continue
+        seen.add(key)
         raw = row.raw
         record = {
             "date": date.today().isoformat(),
@@ -172,6 +195,7 @@ def main() -> int:
         audit_dir=adapter.spec.runs_root / "_audit" / "papertrade",
     )
     mode_token = "seq" if args.mode == "sequential" else "agg"
+    run_started = time.time()
     result = run_domain(
         DOMAIN,
         tasks,
@@ -183,7 +207,7 @@ def main() -> int:
         modes=(mode_token,),
     )
 
-    selections = find_selections(adapter.spec.runs_root)
+    selections = find_selections(adapter.spec.runs_root, since=run_started - 120)
     scored = judge_mod.judge_selections(adapter, selections) if selections else []
     if scored:
         judge_mod.write(scored, adapter.spec.runs_root / "scores.json")
